@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Scheduler</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "ff44077c-0e34-497a-a5f3-33b4cd7aa387",
+    });
+  });
+</script>
+</head>
+
+<body>
+
+<div id="profileBar" class="profile-bar hidden">
+👤 <span id="profileName"></span>
+</div>
+
+
+<div id="loginPage" class="container active">
+<h1>🚀 Smart Scheduler</h1>
+<div class="card">
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+<button class="btn-main" onclick="login()">Login</button>
+<button class="btn-secondary" onclick="register()">Daftar</button>
+</div>
+</div>
+
+
+<div id="dashboardPage" class="container hidden">
+<h1>📅 Dashboard</h1>
+
+<div class="card center">
+<h3>Selamat datang 👋</h3>
+<p id="summary"></p>
+</div>
+
+<div class="card">
+<button onclick="show('addPage')">➕ Tambah</button>
+<button onclick="show('listPage')">📋 Daftar</button>
+<button onclick="show('progressPage')">📊 Progress</button>
+<button class="btn-danger" onclick="logout()">Logout</button>
+</div>
+</div>
+
+
+<div id="addPage" class="container hidden">
+<h1>➕ Tambah</h1>
+<button class="btn-secondary" onclick="show('dashboardPage')">⬅ Kembali</button>
+
+<div class="card">
+<input id="title" placeholder="Kegiatan">
+<input type="date" id="date">
+<input type="time" id="time">
+<textarea id="desc" placeholder="Deskripsi"></textarea>
+<button class="btn-main" onclick="addTask()">Simpan</button>
+</div>
+</div>
+
+
+<div id="listPage" class="container hidden">
+<h1>📋 Daftar</h1>
+<button class="btn-secondary" onclick="show('dashboardPage')">⬅ Kembali</button>
+<div id="list"></div>
+</div>
+
+
+<div id="progressPage" class="container hidden">
+<h1>📊 Progress</h1>
+<button class="btn-secondary" onclick="show('dashboardPage')">⬅ Kembali</button>
+
+<div class="card">
+<button class="btn-danger" onclick="resetProgress()">♻️ Reset Progress</button>
+<div class="progress"><div id="bar" class="bar"></div></div>
+<p id="stat"></p>
+</div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
